@@ -1,34 +1,29 @@
-
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b91c1c">
-<title>Lucky Marwat Blood Donor</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b91c1c"><title>Lucky Marwat Blood Donor</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#fff7f7;color:#241b1b}
-header{background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;padding:28px 18px 24px;text-align:center}
-h1{margin:4px 0;font-size:27px}header p{margin:6px 0 0}
-main{max-width:760px;margin:18px auto;padding:0 14px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",sans-serif;background:#fff7f7;color:#241b1b}
+header{background:linear-gradient(135deg,#991b1b,#dc2626);color:white;padding:28px 18px 24px;text-align:center}
+.drop{font-size:42px}h1{margin:4px 0;font-size:27px}header p{margin:6px 0 0}
+main{max-width:760px;margin:18px auto;padding:0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 button,.tab{border:0;border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer}
-.tab{background:#fee2e2;color:#7f1d1d}.tab.active,button.primary{background:#b91c1c;color:#fff}
-.panel{background:#fff;border:1px solid #fecaca;border-radius:16px;padding:18px;margin-bottom:14px}
+.tab{background:#fee2e2;color:#7f1d1d}.tab.active,button.primary{background:#b91c1c;color:white}
+.panel{background:white;border:1px solid #fecaca;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px #7f1d1d0c}
 h2{font-size:21px;margin:0 0 14px;color:#991b1b}
 label{display:block;margin:10px 0 5px;font-weight:600}input,select,textarea{width:100%;padding:12px;border:1px solid #e5baba;border-radius:10px;font:inherit;background:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.secondary{background:#fee2e2;color:#991b1b}
-.entry{border:1px solid #f3caca;border-radius:12px;padding:12px;margin:10px 0}.muted{color:#6b5555;font-size:14px}
+.entry{border:1px solid #f3caca;border-radius:12px;padding:12px;margin:10px 0}.entry strong{font-size:18px}.muted{color:#6b5555;font-size:14px}
 .badge{display:inline-block;background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:20px;font-weight:700}
-.empty{text-align:center;color:#765e5e;padding:20px}
+.empty{text-align:center;color:#765e5e;padding:20px}.notice{font-size:13px;color:#765e5e;line-height:1.7}
 footer{text-align:center;color:#765e5e;padding:18px;font-size:13px}
 [hidden]{display:none!important}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
-</style>
-</head>
+</style></head>
 <body>
-<header><div style="font-size:42px">🩸</div><h1>لکی مروت بلڈ ڈونرز</h1><p>Lucky Marwat Blood Donor</p><p>خون عطیہ کریں، زندگی بچائیں</p></header>
+<header><div class="drop">🩸</div><h1>لکی مروت بلڈ ڈونرز</h1><p>Lucky Marwat Blood Donor</p><p>خون عطیہ کریں، زندگی بچائیں</p></header>
 <main>
 <p style="text-align:center"><b>بانی: Sadam Hussain - لکی مروت بلڈ ڈونر</b></p>
 <div class="tabs">
@@ -37,16 +32,13 @@ footer{text-align:center;color:#765e5e;padding:18px;font-size:13px}
 <button class="tab" data-tab="request">خون کی درخواست</button>
 <button class="tab" data-tab="requests">درخواستیں</button>
 </div>
-
 <section id="search" class="panel">
 <h2>بلڈ ڈونر تلاش کریں</h2>
 <div class="grid">
-<div><label>بلڈ گروپ</label><select id="filterGroup"><option value="">تمام گروپ</option></select></div>
-<div><label>علاقہ / شہر</label><input id="filterCity" placeholder="مثلاً لکی مروت"></div>
-</div>
-<div id="donors"><p class="empty">لوڈ ہو رہا ہے...</p></div>
+<div><label for="filterGroup">بلڈ گروپ</label><select id="filterGroup"><option value="">تمام گروپ</option></select></div>
+<div><label for="filterCity">علاقہ / شہر</label><input id="filterCity" placeholder="مثلاً لکی مروت"></div>
+</div><div id="donors"><p class="empty">لوڈ ہو رہا ہے...</p></div>
 </section>
-
 <section id="register" class="panel" hidden>
 <h2>ڈونر رجسٹریشن</h2>
 <form id="donorForm"><div class="grid">
@@ -54,10 +46,9 @@ footer{text-align:center;color:#765e5e;padding:18px;font-size:13px}
 <div><label>بلڈ گروپ *</label><select name="group" class="groups" required></select></div>
 <div><label>موبائل نمبر *</label><input name="phone" type="tel" required placeholder="03XXXXXXXXX"></div>
 <div><label>شہر / گاؤں *</label><input name="city" required placeholder="لکی مروت"></div>
+<div class="full"><label>تصویر کا لنک (اختیاری)</label><input name="photo" type="url" placeholder="https://..."></div>
 </div><div class="actions"><button class="primary">ڈونر محفوظ کریں</button></div></form>
-<p id="donorMsg" class="muted"></p>
 </section>
-
 <section id="request" class="panel" hidden>
 <h2>خون کی ضرورت کی درخواست</h2>
 <form id="requestForm"><div class="grid">
@@ -65,30 +56,4 @@ footer{text-align:center;color:#765e5e;padding:18px;font-size:13px}
 <div><label>بلڈ گروپ *</label><select name="group" class="groups" required></select></div>
 <div><label>موبائل نمبر *</label><input name="phone" type="tel" required placeholder="03XXXXXXXXX"></div>
 <div><label>شہر / ہسپتال *</label><input name="place" required></div>
-<div class="full"><label>ضرورت کی تفصیل</label><textarea name="detail" rows="3" placeholder="مثلاً کب ضرورت ہے، کتنا خون چاہیے"></textarea></div>
-</div><div class="actions"><button class="primary">درخواست بھیجیں</button></div></form>
-<p id="reqMsg" class="muted"></p>
-</section>
-
-<section id="requests" class="panel" hidden>
-<h2>خون کی درخواستیں</h2>
-<div id="reqList"><p class="empty">کوئی درخواست نہیں</p></div>
-</section>
-</main>
-<footer>Lucky Marwat Blood Donor • خون عطیہ کریں، زندگی بچائیں</footer>
-
-<script>
-const DB = "https://blood-donation-lakki-marwat-default-rtdb.asia-southeast1.firebasedatabase.app";
-const GROUPS = ["A+","A-","B+","B-","O+","O-","AB+","AB-"];
-let donors = [];
-let requests = [];
-
-document.querySelectorAll('.groups').forEach(s=>{
-  s.innerHTML = '<option value="">گروپ منتخب کریں</option>' + GROUPS.map(g=>`<option>${g}</option>`).join('');
-});
-document.getElementById('filterGroup').innerHTML = '<option value="">تمام گروپ</option>' + GROUPS.map(g=>`<option>${g}</option>`).join('');
-
-document.querySelectorAll('.tab').forEach(btn=>{
-  btn.onclick = ()=>{
-    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active
+<div class="full"><label>ضرورت کی تفصیل
