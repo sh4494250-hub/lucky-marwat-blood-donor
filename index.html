@@ -24,8 +24,8 @@ footer{text-align:center;color:#765e5e;padding:18px;font-size:13px}
 </style></head>
 <body>
 <header><div class="drop">🩸</div><h1>لکی مروت بلڈ ڈونرز</h1><p>Lucky Marwat Blood Donor</p><p>خون عطیہ کریں، زندگی بچائیں</p></header>
-<main><img src="file_00000000e7b4820b898608386c09e2b4.png" style="width:130px; height:130px; border-radius:50%; border:3px solid red; object-fit:cover;">
-<p><b> بانیsadam hussain - لکی مروت بلڈ ڈونر</b></p>
+<main>
+<p style="text-align:center"><b>بانی: Sadam Hussain - لکی مروت بلڈ ڈونر</b></p>
 <div class="tabs">
 <button class="tab active" data-tab="search">ڈونر تلاش کریں</button>
 <button class="tab" data-tab="register">ڈونر رجسٹریشن</button>
@@ -37,7 +37,7 @@ footer{text-align:center;color:#765e5e;padding:18px;font-size:13px}
 <div class="grid">
 <div><label for="filterGroup">بلڈ گروپ</label><select id="filterGroup"><option value="">تمام گروپ</option></select></div>
 <div><label for="filterCity">علاقہ / شہر</label><input id="filterCity" placeholder="مثلاً لکی مروت"></div>
-</div><div id="donors"><p class="empty">ابھی کوئی ڈونر رجسٹر نہیں ہوا۔</p></div>
+</div><div id="donors"><p class="empty">لوڈ ہو رہا ہے...</p></div>
 </section>
 <section id="register" class="panel" hidden>
 <h2>ڈونر رجسٹریشن</h2>
@@ -56,27 +56,4 @@ footer{text-align:center;color:#765e5e;padding:18px;font-size:13px}
 <div><label>بلڈ گروپ *</label><select name="group" class="groups" required></select></div>
 <div><label>موبائل نمبر *</label><input name="phone" type="tel" required placeholder="03XXXXXXXXX"></div>
 <div><label>شہر / ہسپتال *</label><input name="place" required></div>
-<div class="full"><label>ضرورت کی تفصیل</label><textarea name="details" rows="3" placeholder="مثلاً کتنے یونٹ درکار ہیں؟"></textarea></div>
-</div><div class="actions"><button class="primary">درخواست محفوظ کریں</button></div></form>
-</section>
-<section id="requests" class="panel" hidden><h2>خون کی درخواستیں</h2><div id="requestList"><p class="empty">ابھی کوئی درخواست نہیں۔</p></div></section>
-<p class="notice">
-<script>
-const groups=['A+','A-','B+','B-','AB+','AB-','O+','O-'];
-document.querySelectorAll('.groups').forEach(s=>{s.innerHTML='<option value="">منتخب کریں</option>'+groups.map(g=>`<option>${g}</option>`).join('')});
-document.querySelector('#filterGroup').innerHTML+='';
-const fg=document.querySelector('#filterGroup');groups.forEach(g=>fg.insertAdjacentHTML('beforeend',`<option>${g}</option>`));
-let donors=JSON.parse(localStorage.getItem('lmbd_donors')||'[]'), requests=JSON.parse(localStorage.getItem('lmbd_requests')||'[]');
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function save(){localStorage.setItem('lmbd_donors',JSON.stringify(donors));localStorage.setItem('lmbd_requests',JSON.stringify(requests));render()}
-function render(){
- const g=fg.value,city=document.querySelector('#filterCity').value.trim().toLowerCase();
- const found=donors.filter(d=>(!g||d.group===g)&&(!city||d.city.toLowerCase().includes(city)));
- document.querySelector('#donors').innerHTML=found.length?found.map(d=>`<div class="entry">${d.photo?`<img src="${esc(d.photo)}" alt="" style="width:54px;height:54px;object-fit:cover;border-radius:50%;float:left">`:''}<strong>${esc(d.name)}</strong> <span class="badge">${esc(d.group)}</span><div>${esc(d.city)}</div><div>📞 <a href="tel:${esc(d.phone)}" dir="ltr">${esc(d.phone)}</a></div></div>`).join(''):'<p class="empty">اس تلاش کے مطابق کوئی ڈونر نہیں ملا۔</p>';
- document.querySelector('#requestList').innerHTML=requests.length?requests.slice().reverse().map(r=>`<div class="entry"><strong>${esc(r.name)}</strong> <span class="badge">${esc(r.group)}</span><div>${esc(r.place)}</div><div>${esc(r.details)}</div><div>📞 <a href="tel:${esc(r.phone)}" dir="ltr">${esc(r.phone)}</a></div></div>`).join(''):'<p class="empty">ابھی کوئی درخواست نہیں۔</p>';
-}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['search','register','request','requests'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab)}));
-document.querySelector('#donorForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));donors.push(d);e.target.reset();save();alert('ڈونر کی معلومات اس موبائل میں محفوظ ہوگئیں۔')});
-document.querySelector('#requestForm').addEventListener('submit',e=>{e.preventDefault();const r=Object.fromEntries(new FormData(e.target));requests.push(r);e.target.reset();save();alert('درخواست اس موبائل میں محفوظ ہوگئی۔')});
-fg.addEventListener('change',render);document.querySelector('#filterCity').addEventListener('input',render);render();
-</script></body></html>
+<div class="full"><label>ضرورت کی تفصیل
