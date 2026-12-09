@@ -2,9 +2,13 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#b91c1c"><title>Lucky Marwat Blood Donor</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",sans-serif;background:#fff7f7;color:#241b1b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#fff7f7;color:#241b1b}
 header{background:linear-gradient(135deg,#991b1b,#dc2626);color:white;padding:28px 18px 24px;text-align:center}
 .drop{font-size:42px}h1{margin:4px 0;font-size:27px}header p{margin:6px 0 0}
 main{max-width:760px;margin:18px auto;padding:0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -32,28 +36,12 @@ footer{text-align:center;color:#765e5e;padding:18px;font-size:13px}
 <button class="tab" data-tab="request">خون کی درخواست</button>
 <button class="tab" data-tab="requests">درخواستیں</button>
 </div>
+
 <section id="search" class="panel">
 <h2>بلڈ ڈونر تلاش کریں</h2>
 <div class="grid">
-<div><label for="filterGroup">بلڈ گروپ</label><select id="filterGroup"><option value="">تمام گروپ</option></select></div>
-<div><label for="filterCity">علاقہ / شہر</label><input id="filterCity" placeholder="مثلاً لکی مروت"></div>
-</div><div id="donors"><p class="empty">لوڈ ہو رہا ہے...</p></div>
-</section>
-<section id="register" class="panel" hidden>
-<h2>ڈونر رجسٹریشن</h2>
-<form id="donorForm"><div class="grid">
-<div><label>پورا نام *</label><input name="name" required maxlength="70"></div>
-<div><label>بلڈ گروپ *</label><select name="group" class="groups" required></select></div>
-<div><label>موبائل نمبر *</label><input name="phone" type="tel" required placeholder="03XXXXXXXXX"></div>
-<div><label>شہر / گاؤں *</label><input name="city" required placeholder="لکی مروت"></div>
-<div class="full"><label>تصویر کا لنک (اختیاری)</label><input name="photo" type="url" placeholder="https://..."></div>
-</div><div class="actions"><button class="primary">ڈونر محفوظ کریں</button></div></form>
-</section>
-<section id="request" class="panel" hidden>
-<h2>خون کی ضرورت کی درخواست</h2>
-<form id="requestForm"><div class="grid">
-<div><label>مریض / رابطہ کرنے والے کا نام *</label><input name="name" required></div>
-<div><label>بلڈ گروپ *</label><select name="group" class="groups" required></select></div>
-<div><label>موبائل نمبر *</label><input name="phone" type="tel" required placeholder="03XXXXXXXXX"></div>
-<div><label>شہر / ہسپتال *</label><input name="place" required></div>
-<div class="full"><label>ضرورت کی تفصیل
+<div><label>بلڈ گروپ</label><select id="filterGroup"><option value="">تمام گروپ</option></select></div>
+<div><label>علاقہ / شہر</label><input id="filterCity" placeholder="مثلاً لکی مروت"></div>
+</div>
+<div id="donors"><p class="empty">لوڈ ہو رہا ہے...</p></div>
+</
